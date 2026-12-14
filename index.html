@@ -216,13 +216,12 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
     <nav class="m" id="mainnav" aria-label="Menu chính">
       <ul>
         <li><a href="/">Trang chủ</a></li>
-        <li><a href="/tour-nuoc-ngoai/">Tour Vân Nam</a></li>
-        <li><a href="/dich-vu/">Thuê xe &amp; khách sạn</a></li>
-        <li><a href="/du-lich-ky-nghi/" aria-current="page">Cẩm nang du lịch</a></li>
-        <li><a href="/lien-he/">Liên hệ</a></li>
+        <li><a href="#grid">Tour Vân Nam</a></li>
+        <li><a href="https://zalo.me/0352944999">Thuê xe &amp; khách sạn</a></li>
+        <li><a href="#feat" aria-current="page">Cẩm nang du lịch</a></li>
+        <li><a href="#lien-he">Liên hệ</a></li>
       </ul>
     </nav>
-    <a class="lang" href="/en/travel-guide/" hreflang="en" lang="en">EN</a>
     <a class="btn b-red" href="tel:+84352944999"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1z"/></svg>0352 94 4999</a>
     <button class="tog" id="tog" aria-controls="mainnav" aria-expanded="false">☰<span class="sr">Mở menu</span></button>
   </div>
@@ -275,13 +274,6 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
       </div>
       <div id="feat"></div>
       <div class="grid" id="grid"></div>
-      <nav class="pager" aria-label="Phân trang">
-        <span aria-current="page">1</span>
-        <a href="/du-lich-ky-nghi/page/2/">2</a>
-        <a href="/du-lich-ky-nghi/page/3/">3</a>
-        <a href="/du-lich-ky-nghi/page/4/">4</a>
-        <a href="/du-lich-ky-nghi/page/2/" rel="next">Trang sau ›</a>
-      </nav>
     </div>
   </section>
 
@@ -319,7 +311,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
   </div>
 </section>
 
-<footer>
+<footer id="lien-he">
   <div class="w">
     <div class="fgrid">
       <div>
@@ -334,8 +326,8 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
       <div>
         <h3>Danh mục tour</h3>
         <ul>
-          <li><a href="/tour-nuoc-ngoai/">Tour Vân Nam – Trung Quốc</a></li>
-          <li><a href="/dich-vu/">Thuê xe &amp; đặt khách sạn</a></li>
+          <li><a href="#grid">Tour Vân Nam – Trung Quốc</a></li>
+          <li><a href="https://zalo.me/0352944999">Thuê xe &amp; đặt khách sạn</a></li>
         </ul>
       </div>
       <div>
@@ -349,7 +341,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
     </div>
     <div class="legal">
       <span>© 2026 Garden Travel Hà Giang. All rights reserved.</span>
-      <span><a href="/chinh-sach-bao-mat/">Chính sách bảo mật</a> · <a href="/dieu-khoan/">Điều khoản đặt tour</a></span>
+      <span>Tư vấn miễn phí qua Zalo: 0352 94 4999</span>
     </div>
   </div>
 </footer>
@@ -384,13 +376,13 @@ const f=posts[0];
 document.getElementById('feat').innerHTML=`<article class="feat" id="${f.id}">
  <div class="ph"><span class="badge">Mùa cao điểm</span><img src="${f.img}" alt="${f.alt}" loading="lazy"></div>
  <div class="tx"><div style="color:#f3dfb3;font-size:14px">${f.tag} · <time datetime="${f.date}">${dmy(f.date)}</time></div>
-  <h3><a href="${f.url}">${f.title}</a></h3><p>${f.ex}</p>
+  <h3>${f.title}</h3><p>${f.ex}</p>
   <div class="facts"><div><span>Thời gian</span><b>${f.dur}</b></div><div><span>Khởi hành</span><b>${f.dep}</b></div><div><span>Giá</span><b class="pr">Liên hệ</b></div></div>
-  <div class="acts"><a class="btn b-white" href="${f.tour}">Xem tour</a>${zalo}</div></div></article>`;
+  <div class="acts"><a class="btn b-white" href="tel:+84352944999">Gọi tư vấn</a>${zalo}</div></div></article>`;
 document.getElementById('grid').innerHTML=posts.slice(1).map(p=>`<article class="card"${p.id?` id="${p.id}"`:''}>${pic(p)}
- <div class="body"><time datetime="${p.date}">${dmy(p.date)}</time><h3><a href="${p.url}">${p.title}</a></h3><p>${p.ex}</p></div>
+ <div class="body"><time datetime="${p.date}">${dmy(p.date)}</time><h3>${p.title}</h3><p>${p.ex}</p></div>
  <div class="tb"><div><span>Thời gian</span><b>${p.dur}</b></div><div><span>Khởi hành</span><b>${p.dep}</b></div><div><span>Giá</span><b class="pr">Liên hệ</b></div></div>
- <div class="acts" style="margin-top:14px"><a class="btn b-line" href="${p.tour}">Xem tour</a>${zalo}</div></article>`).join('');
+ <div class="acts" style="margin-top:14px"><a class="btn b-line" href="tel:+84352944999">Gọi tư vấn</a>${zalo}</div></article>`).join('');
 /* timeline: columns from T11 to T10 */
 const mon=[11,12,1,2,3,4,5,6,7,8,9,10];
 const cur=new Date().getMonth()+1;
